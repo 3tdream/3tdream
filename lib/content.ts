@@ -156,10 +156,10 @@ export const PROJECTS: Project[] = [
     year: "2026",
     statuses: ["live", "wip"],
     accent: true,
-    url: "https://mc-landing-swart.vercel.app",
+    url: "https://mc-landing-b.vercel.app",
     tagline: {"ru":"Дизайн процесса работы AI-агентов с проверками реальных файлов.","en":"Designing an AI-agent workflow checked against real files.","he":"עיצוב תהליך עבודה לסוכני AI עם בדיקות מול קבצים אמיתיים."},
     description: {"ru":"Оркестрация AI-агентов и интерфейс контроля S0–S12","en":"AI-agent orchestration and an S0–S12 control interface","he":"תזמור סוכני AI וממשק בקרה לשלבים S0–S12"},
-    role: {"ru":"Product Designer: концепция, процесс и интерфейс","en":"Product Designer: concept, workflow and interface","he":"מעצב מוצר: קונספט, תהליך וממשק"},
+    role: {"ru":"Founder · Product Designer: концепция, процесс и интерфейс","en":"Founder · Product Designer: concept, workflow and interface","he":"Founder · מעצב מוצר: קונספט, תהליך וממשק"},
     tags: ["AI", "Multi-agent", "Next.js", "Pipeline"],
   },
   {
@@ -179,6 +179,26 @@ export const PROJECTS: Project[] = [
     ),
     role: L("Автор: состав, правила и упаковка", "Author: contents, rules and packaging", "יוצר: תוכן, כללים ואריזה"),
     tags: ["Claude Code", "Plugins", "AI", "Marketing"],
+  },
+  {
+    slug: "data-bridge",
+    title: "Legacy Data Bridge",
+    year: "2026",
+    statuses: ["live"],
+    url: "https://mc-landing-b.vercel.app/case-farms",
+    linkLabel: L("Читать кейс", "Read the case", "לקריאת הקייס"),
+    tagline: L(
+      "Данные с экрана старой программы без API — в базу клиента.",
+      "Data from the screen of legacy software with no API, into the client's database.",
+      "נתונים ממסך של תוכנה ישנה בלי API — ישר למסד הנתונים של הלקוח."
+    ),
+    description: L(
+      "Агротех-компании нужны были ежедневные показатели корма и воды с пяти ферм. Цифры существовали только на экране контроллера на ферме: ни API, ни экспорта. Собрали съём экрана, чтение AI, детерминированную проверку и доставку, которая работает сама. Запуск за 20 календарных дней, 7–19 секунд на одно чтение, без ручных шагов. Клиент получил полный пакет для самостоятельного размещения.",
+      "An agri-tech company needed daily feed and water readings from five farms. The numbers existed only on the screen of a controller on each farm: no API, no export. We built screen capture, AI reading, a deterministic check and delivery that runs itself. Live in 20 calendar days, 7–19 seconds per reading, no manual steps. The client received a full self-hosting package.",
+      "חברת אגרו-טק נזקקה לנתוני מזון ומים יומיים מחמש חוות. המספרים היו קיימים רק על מסך הבקר בכל חווה: בלי API ובלי ייצוא. בנינו לכידת מסך, קריאה באמצעות AI, בדיקה דטרמיניסטית ומשלוח שרץ לבד. עלה לאוויר תוך 20 ימים קלנדריים, 7–19 שניות לקריאה, בלי שלבים ידניים. הלקוח קיבל חבילה מלאה לאירוח עצמי."
+    ),
+    role: L("Mission Control by 3TDream · полный цикл", "Mission Control by 3TDream · full cycle", "Mission Control by 3TDream · מחזור מלא"),
+    tags: ["Data", "AI vision", "Automation", "AgriTech"],
   },
   {
     slug: "sinornis",
@@ -236,6 +256,26 @@ export const PROJECTS: Project[] = [
     ),
     role: L("Полный цикл — продукт и код", "Full cycle — product & code", "מחזור מלא — מוצר וקוד"),
     tags: ["Booking", "Telegram", "Google Calendar", "Next.js"],
+  },
+  {
+    slug: "merge-cruise",
+    title: "Merge Cruise",
+    year: "2026",
+    statuses: ["live"],
+    url: "https://alon-merge-cruise.vercel.app/app/",
+    linkLabel: L("Открыть демо", "Open the demo", "לפתיחת הדמו"),
+    tagline: L(
+      "Пять играбельных уровней merge-игры в ленте в стиле соцсети.",
+      "Five playable merge-game levels inside a social-style feed.",
+      "חמישה שלבים שניתן לשחק של משחק מיזוג, בתוך פיד בסגנון רשת חברתית."
+    ),
+    description: L(
+      "Первая фаза для игрового клиента: пять уровней с лестницей сложности, приложение-лента, где игры живут в сторис и рилсах, и рекламный playable одним файлом на 3,15 МБ без сетевых запросов. Пройдено 15 из 15 приёмочных проверок.",
+      "Phase one for a game client: five levels with a difficulty ladder, a feed app where the games live in stories and reels, and an ad playable that ships as a single 3.15 MB file with no network calls. Passed 15 of 15 acceptance checks.",
+      "שלב ראשון עבור לקוח בתחום המשחקים: חמישה שלבים עם סולם קושי, אפליקציית פיד שבה המשחקים חיים בסטוריז וברילס, ו-playable פרסומי בקובץ אחד של 3.15MB בלי קריאות רשת. עבר 15 מתוך 15 בדיקות קבלה."
+    ),
+    role: L("Mission Control by 3TDream · геймдизайн и код", "Mission Control by 3TDream · game design & code", "Mission Control by 3TDream · עיצוב משחק וקוד"),
+    tags: ["Game", "Playable ads", "Merge"],
   },
   {
     slug: "remi",

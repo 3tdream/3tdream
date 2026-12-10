@@ -8,9 +8,9 @@ export const MISSION_CONTROL: Omit<CaseStudy, "figures"> = {
     "he": "תכנון תהליך עבודה לסוכני AI שבו המוכנות נקבעת לפי הקבצים עצמם, והאדם מנהל את התהליך."
   },
   "role": {
-    "ru": "Product Designer: концепция, процесс и интерфейс",
-    "en": "Product Designer: concept, workflow and interface",
-    "he": "מעצב מוצר: קונספט, תהליך וממשק"
+    "ru": "Founder · Product Designer: концепция, процесс и интерфейс",
+    "en": "Founder · Product Designer: concept, workflow and interface",
+    "he": "Founder · מעצב מוצר: קונספט, תהליך וממשק"
   },
   "deliverable": {
     "ru": "Оркестрация AI-агентов и интерфейс контроля S0–S12",
