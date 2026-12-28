@@ -3,32 +3,10 @@ import type { Metadata } from "next";
 import { ArrowRight, Github } from "lucide-react";
 import { BASE } from "@/lib/bridge-course";
 import { COURSE_PRODUCT, REPO_COPY_URL, REPO_URL } from "@/lib/course-product";
-import { getStripe, stripeConfigured, stripeIsTestMode } from "@/lib/stripe";
 
 export const metadata: Metadata = { title: "You're in — Build a bridge agent", robots: { index: false } };
-export const dynamic = "force-dynamic";
 
-/** The GitHub account the buyer named at checkout, read back from Stripe so the
- *  page can say where the invitation went rather than guess. */
-async function namedAccount(sessionId: string | undefined): Promise<string | null> {
-  if (!sessionId || !stripeConfigured()) return null;
-  try {
-    const s = await getStripe().checkout.sessions.retrieve(sessionId);
-    for (const f of s.custom_fields ?? []) if (f.key === "github_username") return f.text?.value ?? null;
-  } catch {
-    // A missing or foreign session id must not break the page — the buyer has
-    // already paid, and their next step does not depend on this line.
-  }
-  return null;
-}
-
-export default async function ThanksPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ session_id?: string }>;
-}) {
-  const account = await namedAccount((await searchParams).session_id);
-
+export default function ThanksPage() {
   return (
     <div>
       <section className="grid-paper border-b-2 border-ink">
@@ -36,27 +14,15 @@ export default async function ThanksPage({
           <div className="label text-accent mb-3">/ Courses — Bridge agent — access</div>
           <h1 className="display text-[clamp(2.2rem,7vw,5rem)] uppercase max-w-4xl">You&apos;re in</h1>
           <p className="mt-4 max-w-2xl text-base sm:text-lg text-ink-soft">
-            {account ? (
-              <>
-                An invitation to <code>{COURSE_PRODUCT.repo.owner}/{COURSE_PRODUCT.repo.name}</code> is on its
-                way to <strong>{account}</strong>. GitHub emails it, and it also waits for you at{" "}
-                <a className="text-accent underline underline-offset-2" href="https://github.com/notifications">
-                  github.com/notifications
-                </a>
-                .
-              </>
-            ) : (
-              <>
-                An invitation to <code>{COURSE_PRODUCT.repo.owner}/{COURSE_PRODUCT.repo.name}</code> is on its
-                way to the GitHub account you named at checkout.
-              </>
-            )}
+            Access to <code>{COURSE_PRODUCT.repo.owner}/{COURSE_PRODUCT.repo.name}</code> comes from Polar.
+            On Polar&apos;s confirmation page, or later in Polar&apos;s customer portal (the link is in your
+            receipt), click <strong>Connect GitHub account</strong>, then <strong>Request my invite</strong>.
+            GitHub emails the invitation, and it also waits for you at{" "}
+            <a className="text-accent underline underline-offset-2" href="https://github.com/notifications">
+              github.com/notifications
+            </a>
+            .
           </p>
-          {stripeIsTestMode() && (
-            <p className="mt-4 inline-block bg-lime text-ink label px-3 py-1.5 border-2 border-ink">
-              test mode — no money moved
-            </p>
-          )}
         </div>
       </section>
 
@@ -109,12 +75,13 @@ export default async function ThanksPage({
           <div className="bg-paper-alt hard-border p-7 sm:p-9">
             <div className="label text-ink/40 mb-4">If the invitation does not arrive</div>
             <p className="text-sm text-ink-soft leading-relaxed">
-              It happens: a username typed with a typo goes to an account that is not yours, and GitHub
-              will not say so. Email <strong>3tdream@gmail.com</strong> with the address you paid from and
-              the username you meant, and I will move it by hand.
+              Invitations expire, and it is easy to connect the wrong GitHub account. Open Polar&apos;s
+              customer portal from your receipt and click <strong>Request new invite</strong>. If that does
+              not help, email <strong>3tdream@gmail.com</strong> with the address you paid from and the
+              GitHub username you meant, and I will sort it out by hand.
             </p>
             <p className="mt-4 text-sm text-ink-soft leading-relaxed">
-              Your receipt comes from Stripe. Access is one payment and stays yours, including every later
+              Your receipt comes from Polar. Access is one payment and stays yours, including every later
               fix pushed to that repository.
             </p>
           </div>

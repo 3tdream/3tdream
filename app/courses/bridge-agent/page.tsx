@@ -51,8 +51,8 @@ export default function BridgeCoursePage() {
         </div>
       </section>
 
-      {/* Pricing. The amount lives in lib/course-product.ts — the server reads it
-          when it builds the Checkout session, and this page reads the same value. */}
+      {/* Pricing. The amount shown lives in lib/course-product.ts and must match
+          the Polar product, which is what the buyer is actually charged. */}
       <section id="get-the-code" className="border-b-2 border-ink bg-paper-alt">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
           <div className="label text-ink/50 mb-2">What you get</div>
