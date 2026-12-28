@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sinornis — animated portfolio concept</title><style>body{margin:0;background:#f2f0e9;color:#0c0c0c;font:16px Arial,sans-serif}.stage{max-width:1600px;margin:auto}.stage>svg{display:block;width:100%;height:auto}.controls{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0c0c0c;color:white;padding:12px 18px;border-bottom:4px solid #2540ff}button{background:#d8ff3e;border:2px solid #d8ff3e;padding:10px 15px;font:700 15px Arial;cursor:pointer}button:focus-visible,input:focus-visible,#inspectBtn:focus-visible{outline:3px solid #ffb533;outline-offset:3px}input{flex:1;min-width:140px;accent-color:#d8ff3e}output{font:700 16px monospace;min-width:55px}.note{font-size:13px;color:#e7e7e7}.small-screen{display:none}@media(max-width:700px){.stage{overflow-x:auto}.stage>svg{min-width:850px}.small-screen{display:block;margin:8px 15px;color:#5e5e57;font-size:13px}}</style></head><body><div class="controls"><button id="play">Play</button><button id="replay">Replay</button><label for="scrub">Sample day</label><input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Sample time"><output id="time">24:00</output><span class="note">Simulation only · no live connection</span></div><p class="small-screen">Scroll horizontally to inspect the full dashboard.</p><main class="stage"><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sinornis — animated portfolio concept</title><style>body{margin:0;background:#f2f0e9;color:#0c0c0c;font:16px Arial,sans-serif}.stage{max-width:1600px;margin:auto}.stage>svg{display:block;width:100%;height:auto}.controls{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0c0c0c;color:white;padding:12px 18px;border-bottom:4px solid #2540ff}button{background:#d8ff3e;border:2px solid #d8ff3e;padding:10px 15px;font:700 15px Arial;cursor:pointer}button:focus-visible,input:focus-visible,#inspectBtn:focus-visible{outline:3px solid #ffb533;outline-offset:3px}input{flex:1;min-width:140px;accent-color:#d8ff3e}output{font:700 16px monospace;min-width:55px}.note{font-size:13px;color:#e7e7e7}.small-screen{display:none}@media(max-width:700px){.stage{overflow-x:auto}.stage>svg{min-width:850px}.small-screen{display:block;margin:8px 15px;color:#5e5e57;font-size:13px}}</style></head><body><div class="controls"><button id="play">Play</button><button id="replay">Replay</button><label for="scrub">Sample day</label><input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Sample time"><output id="time">24:00</output><span class="note">Simulation only · no live connection</span><span id="reviewStatus" class="note" role="status" aria-live="polite"></span></div><p class="small-screen">Scroll horizontally to inspect the full dashboard.</p><main class="stage"><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
 <title>Illustrative poultry monitoring dashboard — synthetic data</title>
 <desc>Original conceptual diagram for a portfolio case; not a reproduction of Sinornis V04.</desc>
 <defs><clipPath id="trendReveal"><rect id="trendClip" x="0" y="0" width="802" height="208"/></clipPath><clipPath id="miniReveal"><rect id="miniClip" x="0" y="0" width="480" height="150"/></clipPath>
@@ -95,7 +95,7 @@ function interp(a,p){const q=p*(a.length-1),i=Math.min(a.length-2,Math.floor(q))
 function state(p){p=Math.max(0,Math.min(1,p));const x=p*802,y=interp(chart,p);return {x,y,temp:(30-y/26).toFixed(1),humidity:Math.round(interp(hum,p)),flow:Math.round(interp(water,p)),review:p>=467/802};}
 (function browserScript(){
   const $=id=>document.getElementById(id);let position=1,playing=false,anchor=0,handle=0;
-  function draw(p){position=Math.max(0,Math.min(1,p));const s=state(position);
+  function draw(p){$("reviewStatus").textContent="";position=Math.max(0,Math.min(1,p));const s=state(position);
    $("trendClip").setAttribute("width",s.x);$("miniClip").setAttribute("width",303+177*position);
    $("tempValue").textContent=s.temp;$("humValue").textContent=s.humidity;$("flowValue").textContent=s.flow;
    $("tip").setAttribute("cx",s.x);$("tip").setAttribute("cy",s.y);$("reviewPoint").setAttribute("opacity",s.review?"1":"0");
@@ -108,7 +108,16 @@ function state(p){p=Math.max(0,Math.min(1,p));const x=p*802,y=interp(chart,p);re
   $("play").addEventListener("click",()=>playing?stop():start());
   $("replay").addEventListener("click",()=>start(true));
   $("scrub").addEventListener("input",e=>{stop();draw(Number(e.target.value)/1000)});
-  function inspect(){stop();draw(467/802+0.0001);}
+  function inspect(){
+   stop();draw(467/802+0.0001);
+   $("reviewStatus").textContent="Review: temperature fluctuation at "+$("time").textContent;
+   const stage=document.querySelector(".stage"),point=$("reviewPoint");
+   if(stage.scrollWidth>stage.clientWidth){
+    const area=stage.getBoundingClientRect(),target=point.getBoundingClientRect();
+    const center=(target.left+target.right)/2-(area.left+area.right)/2;
+    stage.scrollLeft=Math.max(0,Math.min(stage.scrollWidth-stage.clientWidth,stage.scrollLeft+center));
+   }
+  }
   $("inspectBtn").addEventListener("click",inspect);$("inspectBtn").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inspect()}});
   draw(1);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)start(true);
  })();</script></body></html>

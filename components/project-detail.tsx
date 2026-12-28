@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { PROJECTS } from "@/lib/content";
@@ -12,10 +13,26 @@ import { CaseFlow } from "@/components/case-flow";
 
 function EvidenceFigure({ figure, priority = false, cover = false }: { figure: CaseFigure; priority?: boolean; cover?: boolean }) {
   const { t } = useI18n();
+  const [motionActive, setMotionActive] = useState(false);
+  useEffect(() => {
+    if (!figure.motionSrc) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setMotionActive(!preference.matches);
+    sync();
+    preference.addEventListener("change", sync);
+    return () => preference.removeEventListener("change", sync);
+  }, [figure.motionSrc]);
+  const shownSrc = motionActive && figure.motionSrc ? figure.motionSrc : figure.src;
   return <figure>
     <a href={figure.src} target="_blank" rel="noopener noreferrer" className="block hard-border bg-paper-alt p-2 sm:p-4 focus-visible:outline-offset-4" aria-label={t(L("Открыть экран в полном размере", "Open full-size screen", "פתיחת המסך בגודל מלא"))}>
-      <Image src={figure.src} alt={t(figure.caption)} width={figure.width} height={figure.height} priority={priority} sizes={cover ? "(max-width: 1400px) 100vw, 1320px" : "(max-width: 768px) 100vw, 1000px"} className={cover ? "block w-full h-auto" : "block w-auto max-w-full h-auto max-h-[640px] mx-auto"} />
+      <Image src={shownSrc} unoptimized={shownSrc === figure.motionSrc} alt={t(figure.caption)} width={figure.width} height={figure.height} priority={priority} sizes={cover ? "(max-width: 1400px) 100vw, 1320px" : "(max-width: 768px) 100vw, 1000px"} className={cover ? "block w-full h-auto" : "block w-auto max-w-full h-auto max-h-[640px] mx-auto"} />
     </a>
+    {figure.motionSrc ? <div className="mt-3 flex flex-wrap items-center gap-3">
+      <button type="button" aria-pressed={motionActive} onClick={() => setMotionActive(active => !active)} className="hard-border bg-paper-alt px-4 py-2 text-sm font-bold">
+        {motionActive ? t(L("Остановить анимацию", "Stop animation", "עצירת הנפשה")) : t(L("Воспроизвести анимацию", "Play animation", "הפעלת הנפשה"))}
+      </button>
+      <span className="text-sm text-muted">{t(L("Анимированный пример · условные данные", "Animated example · synthetic data", "המחשה מונפשת · נתונים מדומים"))}</span>
+    </div> : null}
     <figcaption className="mt-3 flex items-start gap-3 text-sm text-muted leading-relaxed">
       <span className="flex-1">{t(figure.caption)}</span><ArrowUpRight aria-hidden className="w-4 h-4 shrink-0 mt-1" />
     </figcaption>

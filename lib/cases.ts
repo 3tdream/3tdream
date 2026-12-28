@@ -9,7 +9,7 @@ export type CaseFlow = { stages: { title: Localized; text: Localized }[]; loop?:
 /** A bulleted list item; `name` is a literal identifier (e.g. a skill name) shown as-is in every language. */
 export type CaseBullet = { name: string; text: Localized };
 export type CaseSection = { title: Localized; body: Localized; steps?: CaseStep[]; flow?: CaseFlow; bullets?: CaseBullet[] };
-export type CaseFigure ={ src: string; width: number; height: number; caption: Localized };
+export type CaseFigure ={ src: string; motionSrc?: string; width: number; height: number; caption: Localized };
 export type CaseMeasurements = {
   title: Localized; intro: Localized; period: Localized; note: Localized;
   items: { label: Localized; value: string; note: Localized }[];
@@ -40,7 +40,7 @@ export const CASES: Record<string, CaseStudy> = {
       { title: L("Мой вклад", "My contribution", "התרומה שלי"), body: L("Я подготовил обновления UX/UI дашборда в Adobe XD. Моя часть работы — развитие и итерации дизайна существующего интерфейса.", "I prepared dashboard UX/UI updates in Adobe XD. My contribution was design iteration within an existing interface.", "הכנתי עדכוני UX/UI לדשבורד ב-Adobe XD. התרומה שלי הייתה שיפור ופיתוח העיצוב של ממשק קיים.") },
       { title: L("От показателей к решениям", "From signals to decisions", "מנתונים להחלטות"), body: L("Отдельная концептуальная иллюстрация демонстрирует, как можно организовать обзор показателей, изучение тенденции и проверку события. Все значения и поведение демо условные; это не исходный интерфейс V04.", "A separate conceptual illustration demonstrates how key readings, trend exploration and event review can be organized. All demo readings and behavior are synthetic; it is not the original V04 interface.", "המחשה נפרדת מדגימה כיצד אפשר לארגן תצוגת מדדים, בחינת מגמות ובדיקת אירועים. כל הנתונים וההתנהגות בהדגמה מדומים; זה אינו הממשק המקורי של V04.") }
     ],
-    figures: [{ src: "/projects/sinornis-dashboard-illustrative.png", width: 1600, height: 1000, caption: L("Концептуальная иллюстрация с условными данными. Не оригинальный экран V04 и не сведения о реальной ферме.", "Conceptual illustration with synthetic data. Not the original V04 screen or actual farm data.", "המחשה רעיונית עם נתונים מדומים. לא מסך V04 המקורי ולא נתונים ממשק אמיתי של משק.") }],
+    figures: [{ src: "/projects/sinornis-dashboard-illustrative.png", motionSrc: "/projects/sinornis-dashboard-animated.gif", width: 1600, height: 1000, caption: L("Концептуальная иллюстрация с условными данными. Не оригинальный экран V04 и не сведения о реальной ферме.", "Conceptual illustration with synthetic data. Not the original V04 screen or actual farm data.", "המחשה רעיונית עם נתונים מדומים. לא מסך V04 המקורי ולא נתונים ממשק אמיתי של משק.") }],
     demo: { href: "/projects/sinornis-dashboard-demo.html", label: L("Открыть интерактивное демо (EN)", "Open interactive demo (EN)", "פתיחת הדגמה אינטראקטיבית (EN)"), note: L("Проиграйте условный день, поставьте на паузу или выберите время. Без подключения к реальным данным.", "Play the sample day, pause or scrub through time. No connection to real data.", "אפשר להפעיל יום לדוגמה, להשהות או לבחור זמן. ללא חיבור לנתונים אמיתיים.") },
     evidenceNote: L("Передача дизайна подтверждена. Статус внедрения и измеренные пользовательские или бизнес-результаты не установлены.", "The design handoff is confirmed. Implementation status and measured user or business outcomes are not established.", "העברת העיצוב מאומתת. סטטוס ההטמעה ותוצאות מדידות למשתמשים או לעסק אינם מאומתים.")
   },
