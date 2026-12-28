@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sinornis — animated portfolio concept</title><style>body{margin:0;background:#f2f0e9;color:#0c0c0c;font:16px Arial,sans-serif}.stage{max-width:1600px;margin:auto}.stage>svg{display:block;width:100%;height:auto}.controls{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0c0c0c;color:white;padding:12px 18px;border-bottom:4px solid #2540ff}button{background:#d8ff3e;border:2px solid #d8ff3e;padding:10px 15px;font:700 15px Arial;cursor:pointer}button:focus-visible,input:focus-visible,#inspectBtn:focus-visible{outline:3px solid #ffb533;outline-offset:3px}input{flex:1;min-width:140px;accent-color:#d8ff3e}output{font:700 16px monospace;min-width:55px}.note{font-size:13px;color:#e7e7e7}.small-screen{display:none}@media(max-width:700px){.stage{overflow-x:auto}.stage>svg{min-width:850px}.small-screen{display:block;margin:8px 15px;color:#5e5e57;font-size:13px}}</style></head><body><div class="controls"><button id="play">Play</button><button id="replay">Replay</button><label for="scrub">Sample day</label><input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Sample time"><output id="time">24:00</output><span class="note">Simulation only · no live connection</span></div><p class="small-screen">Scroll horizontally to inspect the full dashboard.</p><main class="stage"><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Illustrative poultry monitoring dashboard — synthetic data</title>
+<desc>Original conceptual diagram for a portfolio case; not a reproduction of Sinornis V04.</desc>
+<defs><clipPath id="trendReveal"><rect id="trendClip" x="0" y="0" width="802" height="208"/></clipPath><clipPath id="miniReveal"><rect id="miniClip" x="0" y="0" width="480" height="150"/></clipPath>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#dcd9d0" stroke-width="1"/></pattern>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#0c0c0c}.k{font-weight:700;font-size:17px;letter-spacing:2px}.h{font-weight:700;font-size:27px}.muted{fill:#5e5e57}.blue{fill:#2540ff}.small{font-size:17px}.label{font-size:20px;font-weight:700}.metric{font-size:38px;font-weight:700}.bold{font-weight:700}.line{stroke:#0c0c0c;stroke-width:2;fill:none}.thin{stroke:#dfdfd7;stroke-width:1}</style>
+</defs>
+<rect width="1600" height="1000" fill="#f2f0e9"/><rect width="1600" height="1000" fill="url(#grid)" opacity=".5"/>
+<g transform="translate(60,50)">
+<text class="k blue" y="18">3TDREAM / PORTFOLIO CONCEPT</text>
+<rect x="1040" y="0" width="440" height="45" fill="#d8ff3e" stroke="#0c0c0c" stroke-width="2"/>
+<text x="1260" y="28" class="k" text-anchor="middle">ILLUSTRATIVE • SYNTHETIC DATA</text>
+<text x="0" y="88" font-size="59" font-weight="800" letter-spacing="-2">From signals to decisions.</text>
+<text x="0" y="128" font-size="24" class="muted">An explanatory dashboard concept for poultry monitoring</text>
+</g>
+<!-- dashboard frame -->
+<rect x="69" y="209" width="1480" height="628" fill="#0c0c0c"/>
+<rect x="60" y="200" width="1480" height="628" fill="#fff" stroke="#0c0c0c" stroke-width="3"/>
+<rect x="60" y="200" width="1480" height="64" fill="#f2f0e9" stroke="#0c0c0c" stroke-width="2"/>
+<text x="84" y="240" font-weight="700" font-size="23">Poultry monitoring</text>
+<path d="M335 217V247" stroke="#bcbab1" stroke-width="1.5"/>
+<text x="354" y="239" class="small muted">House A · Example only</text>
+<rect x="1308" y="216" width="206" height="32" rx="3" fill="#2540ff"/>
+<text x="1411" y="238" text-anchor="middle" fill="#fff" style="fill:#fff;font-size:15px;font-weight:700;letter-spacing:1px">DEMO DATA</text>
+<!-- summary cards -->
+<g transform="translate(86,287)">
+<rect width="449" height="150" rx="9" fill="#f9f9f6" stroke="#d7d6d0" stroke-width="2"/>
+<text x="22" y="33" class="label">Temperature</text><text x="22" y="91" class="metric"><tspan id="tempValue">27.4</tspan> <tspan font-size="23" class="muted">°C</tspan></text>
+<text x="22" y="127" class="small muted">Sample sensor reading</text>
+<path clip-path="url(#miniReveal)" d="M303 107L325 91L347 102L370 75L392 83L425 51" fill="none" stroke="#2540ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(551,287)">
+<rect width="449" height="150" rx="9" fill="#f9f9f6" stroke="#d7d6d0" stroke-width="2"/>
+<text x="22" y="33" class="label">Humidity</text><text x="22" y="91" class="metric"><tspan id="humValue">60</tspan> <tspan font-size="23" class="muted">%</tspan></text>
+<text x="22" y="127" class="small muted">Sample sensor reading</text>
+<path clip-path="url(#miniReveal)" d="M303 81L325 99L347 68L370 84L392 64L425 78" fill="none" stroke="#2540ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1016,287)">
+<rect width="498" height="150" rx="9" fill="#f9f9f6" stroke="#d7d6d0" stroke-width="2"/>
+<text x="22" y="33" class="label">Water flow</text><text x="22" y="91" class="metric"><tspan id="flowValue">420</tspan> <tspan font-size="23" class="muted">L/h</tspan></text>
+<text x="22" y="127" class="small muted">Sample sensor reading</text>
+<g clip-path="url(#miniReveal)" fill="#2540ff"><rect x="334" y="89" width="15" height="31" rx="3"/><rect x="358" y="68" width="15" height="52" rx="3"/><rect x="382" y="78" width="15" height="42" rx="3"/><rect x="406" y="40" width="15" height="80" rx="3"/><rect x="430" y="58" width="15" height="62" rx="3"/><rect x="454" y="35" width="15" height="85" rx="3"/></g>
+</g>
+<!-- detailed trend -->
+<g transform="translate(86,457)">
+<rect width="920" height="345" rx="9" fill="#fff" stroke="#d7d6d0" stroke-width="2"/>
+<text x="22" y="37" class="h">Temperature trend</text>
+<text x="22" y="65" class="small muted">Example time series · 24 h</text>
+<rect x="710" y="21" width="186" height="35" rx="5" fill="#eef0ff"/>
+<circle cx="731" cy="38" r="5" fill="#2540ff"/><text x="747" y="43" class="small blue">Temperature</text>
+<g transform="translate(79,102)">
+<path d="M0 0H802M0 52H802M0 104H802M0 156H802M0 208H802" class="thin"/>
+<g class="small muted" text-anchor="end"><text x="-12" y="6">30°</text><text x="-12" y="58">28°</text><text x="-12" y="110">26°</text><text x="-12" y="162">24°</text><text x="-12" y="214">22°</text></g>
+<path clip-path="url(#trendReveal)" d="M0 140L66 151L133 124L200 133L267 98L334 105L401 85L467 22L534 70L601 94L668 111L735 97L802 68V208H0Z" fill="#e6eaff"/>
+<path clip-path="url(#trendReveal)" d="M0 140L66 151L133 124L200 133L267 98L334 105L401 85L467 22L534 70L601 94L668 111L735 97L802 68" fill="none" stroke="#2540ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="reviewPoint" opacity="1"><path d="M467 0V208" stroke="#0c0c0c" stroke-dasharray="6 6" stroke-opacity=".65"/>
+<circle cx="467" cy="22" r="8" fill="#fff" stroke="#2540ff" stroke-width="4"/>
+<rect x="482" y="0" width="142" height="31" rx="4" fill="#0c0c0c"/><text x="553" y="21" text-anchor="middle" style="fill:#fff;font-size:16px">Review point</text></g><circle id="tip" cx="802" cy="68" r="6" fill="#2540ff" stroke="#fff" stroke-width="2"/>
+<g class="small muted" text-anchor="middle"><text x="0" y="236" text-anchor="start">00:00</text><text x="200" y="236">06:00</text><text x="401" y="236">12:00</text><text x="601" y="236">18:00</text><text x="802" y="236" text-anchor="end">24:00</text></g>
+</g></g>
+<!-- alert review -->
+<g transform="translate(1026,457)">
+<rect width="488" height="345" rx="9" fill="#fff" stroke="#d7d6d0" stroke-width="2"/>
+<text x="23" y="37" class="h">Review queue</text>
+<text x="23" y="65" class="small muted">Illustrative workflow</text>
+<rect id="reviewCard" x="23" y="90" width="442" height="123" rx="6" fill="#fff7dd" stroke="#e8d498" stroke-width="1.5"/>
+<circle cx="45" cy="117" r="8" fill="#ae7d10"/>
+<text x="64" y="123" font-size="20" font-weight="700">Temperature fluctuation</text>
+<text x="45" y="154" class="small muted">House A · Example pattern</text>
+<g id="inspectBtn" role="button" tabindex="0" aria-label="Inspect example trend" style="cursor:pointer"><rect x="45" y="169" width="394" height="29" rx="3" fill="#fff" stroke="#d8c688"/>
+<text x="242" y="189" font-size="15" font-weight="700" text-anchor="middle">INSPECT TREND →</text></g>
+<rect x="23" y="231" width="442" height="85" rx="6" fill="#f3f3f0" stroke="#d7d6d0"/>
+<circle cx="45" cy="257" r="8" fill="#5e5e57"/>
+<text x="64" y="263" font-size="19" font-weight="700">Review sensor status</text>
+<text x="45" y="291" class="small muted">House A · Sample follow-up</text>
+</g>
+<!-- explicit annotation footer -->
+<g transform="translate(60,873)">
+<rect width="1480" height="79" fill="#f2f0e9"/>
+<g>
+<rect width="44" height="44" fill="#2540ff"/><text x="22" y="30" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:22px">01</text>
+<text x="59" y="18" class="label">Scan key readings</text><text x="59" y="43" class="small muted">Prioritize information</text>
+</g>
+<g transform="translate(500,0)">
+<rect width="44" height="44" fill="#2540ff"/><text x="22" y="30" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:22px">02</text>
+<text x="59" y="18" class="label">Explore a trend</text><text x="59" y="43" class="small muted">Provide time context</text>
+</g>
+<g transform="translate(1000,0)">
+<rect width="44" height="44" fill="#2540ff"/><text x="22" y="30" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:22px">03</text>
+<text x="59" y="18" class="label">Review an issue</text><text x="59" y="43" class="small muted">Connect insight to action</text>
+</g>
+<text y="78" font-size="16" class="muted">Explanatory concept only. Not the original V04 interface, not actual farm data, not evidence of deployment or measured impact.</text>
+</g></svg></main><script>const chart=[140,151,124,133,98,105,85,22,70,94,111,97,68],hum=[55,58,61,60,62,60,59,61,63,61,60,59,60],water=[220,250,235,280,310,295,340,365,345,390,380,410,420];
+function interp(a,p){const q=p*(a.length-1),i=Math.min(a.length-2,Math.floor(q));return a[i]+(a[i+1]-a[i])*(q-i)}
+function state(p){p=Math.max(0,Math.min(1,p));const x=p*802,y=interp(chart,p);return {x,y,temp:(30-y/26).toFixed(1),humidity:Math.round(interp(hum,p)),flow:Math.round(interp(water,p)),review:p>=467/802};}
+(function browserScript(){
+  const $=id=>document.getElementById(id);let position=1,playing=false,anchor=0,handle=0;
+  function draw(p){position=Math.max(0,Math.min(1,p));const s=state(position);
+   $("trendClip").setAttribute("width",s.x);$("miniClip").setAttribute("width",303+177*position);
+   $("tempValue").textContent=s.temp;$("humValue").textContent=s.humidity;$("flowValue").textContent=s.flow;
+   $("tip").setAttribute("cx",s.x);$("tip").setAttribute("cy",s.y);$("reviewPoint").setAttribute("opacity",s.review?"1":"0");
+   $("reviewCard").setAttribute("fill",s.review?"#fff7dd":"#f3f3f0");$("reviewCard").setAttribute("stroke",s.review?"#ae7d10":"#d7d6d0");
+   $("scrub").value=Math.round(position*1000);const m=Math.round(position*1440);$("time").textContent=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+  }
+  function stop(){playing=false;cancelAnimationFrame(handle);$("play").textContent="Play";}
+  function loop(t){if(!playing)return;draw((t-anchor)/6500);if(position>=1){stop();return;}handle=requestAnimationFrame(loop);}
+  function start(reset=false){stop();if(reset||position>=1)draw(0);playing=true;$("play").textContent="Pause";anchor=performance.now()-position*6500;handle=requestAnimationFrame(loop);}
+  $("play").addEventListener("click",()=>playing?stop():start());
+  $("replay").addEventListener("click",()=>start(true));
+  $("scrub").addEventListener("input",e=>{stop();draw(Number(e.target.value)/1000)});
+  function inspect(){stop();draw(467/802+0.0001);}
+  $("inspectBtn").addEventListener("click",inspect);$("inspectBtn").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inspect()}});
+  draw(1);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)start(true);
+ })();</script></body></html>

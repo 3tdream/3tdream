@@ -41,6 +41,12 @@ export function ProjectDetail({ slug }: { slug: string }) {
       </dl>
     </header>
     {study.figures[0] ? <EvidenceFigure figure={study.figures[0]} priority cover /> : null}
+    {study.demo ? <div className="mt-6 hard-border bg-paper-alt p-5 sm:p-6 flex flex-wrap items-center gap-4 justify-between">
+      <p className="text-sm text-ink-soft max-w-[60ch]">{t(study.demo.note)}</p>
+      <a href={study.demo.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-ink text-paper px-5 py-3 font-bold hard-shadow-sm">
+        {t(study.demo.label)}<ArrowUpRight aria-hidden className="w-4 h-4"/>
+      </a>
+    </div> : null}
     <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 pt-14 sm:pt-20">
       <nav aria-label={t(L("Разделы кейса", "Case sections", "פרקי המקרה"))} className="lg:col-span-3">
         <ol className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3 lg:sticky lg:top-24">
@@ -85,7 +91,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
           <p className="mt-6 text-sm leading-relaxed text-muted">{t(study.evidenceNote)}</p>
         </section>
         <div className="flex flex-wrap gap-5 items-center mt-8">
-          {project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-ink text-paper px-6 py-4 font-bold hard-shadow">{t(L("Открыть проект", "Open project", "פתיחת הפרויקט"))}<ArrowUpRight aria-hidden className="w-4 h-4"/></a>:null}
+          {project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-ink text-paper px-6 py-4 font-bold hard-shadow">{t(project.linkLabel ?? L("Открыть проект", "Open project", "פתיחת הפרויקט"))}<ArrowUpRight aria-hidden className="w-4 h-4"/></a>:null}
           <Link href="/contact" className="font-bold underline underline-offset-4">{t(L("Обсудить работу", "Discuss working together", "לדבר על עבודה משותפת"))}</Link>
         </div>
         <ShareCase slug={slug} />
