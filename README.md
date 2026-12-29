@@ -115,7 +115,7 @@ e-mail text and constants live in `lib/subscribe-values.ts`; the token in `lib/s
   with `openssl rand -hex 32`). When missing, sends degrade to `delivered:false` and only the
   `[subscribe] not configured` line is logged.
 - `SITE_URL` — server-only absolute origin (`http:`/`https:`) for every confirm link and redirect.
-  It is **distinct from `NEXT_PUBLIC_SITE_URL`** (used by Checkout and the QR route); the origin is
+  It is **distinct from `NEXT_PUBLIC_SITE_URL`** (used by the QR route and share links); the origin is
   never taken from `Host`/`Origin`.
 - Reused: `RESEND_API_KEY`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`. `LEAD_FROM_EMAIL` **must be on a
   domain verified in Resend**; the fallback `leads@3tdream.vercel.app` may be unverified, in which
