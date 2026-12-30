@@ -200,6 +200,65 @@ export const PROJECTS: Project[] = [
     tags: ["AgriTech", "Dashboard", "UX/UI"],
   },
   {
+    "slug": "aidiap",
+    "title": "AiDiap",
+    "year": "2024",
+    "statuses": [],
+    "tagline": {
+      "ru": "Онбординг: одно решение на каждом шаге.",
+      "en": "Onboarding, one decision at a time.",
+      "he": "כניסה ראשונית, החלטה אחת בכל שלב."
+    },
+    "description": {
+      "ru": "Мобильный онбординг подключённого продукта: выбор языка, создание аккаунта и визуальная последовательность.",
+      "en": "Mobile onboarding for a connected product: language selection, account creation and a cohesive visual journey.",
+      "he": "תהליך הצטרפות במובייל למוצר מחובר: בחירת שפה, יצירת חשבון ושפה חזותית עקבית."
+    },
+    "role": {
+      "ru": "Product Designer (UX/UI) · AR Software",
+      "en": "Product Designer (UX/UI) · AR Software",
+      "he": "Product Designer (UX/UI) · AR Software"
+    },
+    "tags": [
+      "Connected product",
+      "Mobile UX",
+      "Onboarding"
+    ],
+    "url": "https://apps.apple.com/il/app/aidiap/id6689501626",
+    "linkLabel": {
+      "ru": "Страница в App Store",
+      "en": "App Store listing",
+      "he": "עמוד ב-App Store"
+    }
+  },
+  {
+    "slug": "cycleaseai",
+    "title": "CycleaseAI",
+    "year": "2024",
+    "statuses": [],
+    "tagline": {
+      "ru": "Четыре режима. Единый интерфейс управления.",
+      "en": "Four modes. One control experience.",
+      "he": "ארבעה מצבים. חוויית שליטה אחת."
+    },
+    "description": {
+      "ru": "Интерфейс подключённого устройства: четыре различимых режима, статус и адаптация с телефона на планшет.",
+      "en": "Connected-device UX: four distinctive modes, device status and a consistent UI across phone and tablet.",
+      "he": "חוויית שימוש במכשיר מחובר: ארבעה מצבים מובחנים, מצב המכשיר וממשק עקבי בטלפון ובטאבלט."
+    },
+    "role": {
+      "ru": "Product Designer / Product Manager",
+      "en": "Product Designer / Product Manager",
+      "he": "Product Designer / Product Manager"
+    },
+    "tags": [
+      "IoT",
+      "Mobile UX",
+      "UI system",
+      "Tablet"
+    ]
+  },
+  {
     slug: "cyberguard",
     title: "CyberGuard",
     year: "2026",

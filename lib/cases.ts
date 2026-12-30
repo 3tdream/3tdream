@@ -44,6 +44,170 @@ export const CASES: Record<string, CaseStudy> = {
     demo: { href: "/projects/sinornis-dashboard-demo.html", label: L("Открыть интерактивное демо (EN)", "Open interactive demo (EN)", "פתיחת הדגמה אינטראקטיבית (EN)"), note: L("Проиграйте условный день, поставьте на паузу или выберите время. Без подключения к реальным данным.", "Play the sample day, pause or scrub through time. No connection to real data.", "אפשר להפעיל יום לדוגמה, להשהות או לבחור זמן. ללא חיבור לנתונים אמיתיים.") },
     evidenceNote: L("Передача дизайна подтверждена. Статус внедрения и измеренные пользовательские или бизнес-результаты не установлены.", "The design handoff is confirmed. Implementation status and measured user or business outcomes are not established.", "העברת העיצוב מאומתת. סטטוס ההטמעה ותוצאות מדידות למשתמשים או לעסק אינם מאומתים.")
   },
+  "aidiap": {
+    "intro": {
+      "ru": "Мобильный онбординг подключённого продукта: выбор языка, создание аккаунта и визуальная последовательность.",
+      "en": "Mobile onboarding for a connected product: language selection, account creation and a cohesive visual journey.",
+      "he": "תהליך הצטרפות במובייל למוצר מחובר: בחירת שפה, יצירת חשבון ושפה חזותית עקבית."
+    },
+    "role": {
+      "ru": "Product Designer (UX/UI) · AR Software",
+      "en": "Product Designer (UX/UI) · AR Software",
+      "he": "Product Designer (UX/UI) · AR Software"
+    },
+    "deliverable": {
+      "ru": "Макеты мобильного онбординга и storyboard, 2024",
+      "en": "Mobile onboarding designs and storyboard, 2024",
+      "he": "עיצוב תהליך הצטרפות במובייל וסטוריבורד, 2024"
+    },
+    "result": {
+      "ru": "Архив оригинальных макетов фиксирует предложенную последовательность выбора языка и создания аккаунта.",
+      "en": "The original designs document the proposed language selection and account creation journey.",
+      "he": "העיצובים המקוריים מתעדים את מסלול בחירת השפה ויצירת החשבון שהוצע."
+    },
+    "sections": [
+      {
+        "title": {
+          "ru": "Контекст",
+          "en": "Product context",
+          "he": "הרקע למוצר"
+        },
+        "body": {
+          "ru": "AiDiap (ранее DigiSense) — подключённый продукт. Моя работа как Product Designer в AR Software включала UX/UI мобильного онбординга.",
+          "en": "AiDiap, formerly DigiSense, is a connected product. My work as a product designer at AR Software included mobile onboarding UX/UI.",
+          "he": "AiDiap, לשעבר DigiSense, הוא מוצר מחובר. עבודתי כמעצב מוצר ב-AR Software כללה UX/UI לתהליך ההצטרפות במובייל."
+        }
+      },
+      {
+        "title": {
+          "ru": "Задача",
+          "en": "The design challenge",
+          "he": "אתגר העיצוב"
+        },
+        "body": {
+          "ru": "Сделать первое взаимодействие понятным до настройки: представить продукт, предложить язык и создание аккаунта без перегрузки одного экрана.",
+          "en": "Make the first interaction clear before setup: introduce the product, offer a language choice and create an account without overloading a single screen.",
+          "he": "להבהיר את האינטראקציה הראשונה לפני ההגדרה: להציג את המוצר, לאפשר בחירת שפה ויצירת חשבון בלי להעמיס על מסך אחד."
+        }
+      },
+      {
+        "title": {
+          "ru": "Решения",
+          "en": "Design decisions",
+          "he": "החלטות עיצוב"
+        },
+        "body": {
+          "ru": "Один выбор на шаг: сначала язык, затем аккаунт. Единый визуальный характер связывает экраны; в storyboard описаны селектор и действие Continue.",
+          "en": "One decision per step: language first, then account creation. A consistent visual style connects the screens; the storyboard specifies a selector and Continue action.",
+          "he": "החלטה אחת בכל שלב: תחילה שפה, אחר כך חשבון. שפה חזותית עקבית מחברת את המסכים; הסטוריבורד מגדיר בורר ופעולת המשך."
+        }
+      }
+    ],
+    "figures": [
+      {
+        "src": "/projects/aidiap-onboarding-original.webp",
+        "width": 1500,
+        "height": 960,
+        "caption": {
+          "ru": "Оригинальные макеты storyboard, май 2024: выбор языка, раскрытый список и создание аккаунта.",
+          "en": "Original storyboard designs, May 2024: language selection, expanded list and account creation.",
+          "he": "עיצובי סטוריבורד מקוריים, מאי 2024: בחירת שפה, רשימה פתוחה ויצירת חשבון."
+        }
+      }
+    ],
+    "evidenceNote": {
+      "ru": "Показаны проектные макеты. Варианты социального входа в прототипе не подтверждают их наличие в релизе. Измеренные результаты конверсии и тестов не заявлены.",
+      "en": "These are design prototypes. Social sign-in options in the prototype do not establish their availability in the release. No conversion or usability metrics are claimed.",
+      "he": "אלה אבות-טיפוס עיצוביים. אפשרויות כניסה חברתית באב-הטיפוס אינן אישור לזמינותן בגרסה שפורסמה. אין טענה למדדי המרה או שימושיות."
+    }
+  },
+  "cycleaseai": {
+    "intro": {
+      "ru": "Интерфейс подключённого устройства: четыре различимых режима, статус и адаптация с телефона на планшет.",
+      "en": "Connected-device UX: four distinctive modes, device status and a consistent UI across phone and tablet.",
+      "he": "חוויית שימוש במכשיר מחובר: ארבעה מצבים מובחנים, מצב המכשיר וממשק עקבי בטלפון ובטאבלט."
+    },
+    "role": {
+      "ru": "Product Designer / Product Manager",
+      "en": "Product Designer / Product Manager",
+      "he": "Product Designer / Product Manager"
+    },
+    "deliverable": {
+      "ru": "Система мобильных экранов и режимов, 2024",
+      "en": "Mobile interface and mode system, 2024",
+      "he": "מערכת ממשק מובייל ומצבים, 2024"
+    },
+    "result": {
+      "ru": "Четыре оригинальных экрана и снимки симуляторов iPhone/iPad показывают единый подход к управлению и адаптацию UI.",
+      "en": "Four original screens and iPhone/iPad simulator captures show a consistent control concept and an adaptable UI.",
+      "he": "ארבעה מסכים מקוריים וצילומי סימולטורים של iPhone ו-iPad מציגים גישת שליטה אחידה וממשק מותאם."
+    },
+    "sections": [
+      {
+        "title": {
+          "ru": "Контекст",
+          "en": "Product context",
+          "he": "הרקע למוצר"
+        },
+        "body": {
+          "ru": "В роли Product Designer / Product Manager я работал над интерфейсом подключённого устройства и представлением четырёх режимов на общей панели управления.",
+          "en": "As Product Designer / Product Manager, I worked on the connected-device interface and the presentation of four modes on a common control surface.",
+          "he": "בתפקיד Product Designer / Product Manager עבדתי על ממשק למכשיר מחובר והצגת ארבעה מצבים בלוח שליטה משותף."
+        }
+      },
+      {
+        "title": {
+          "ru": "Система режимов",
+          "en": "Mode system",
+          "he": "מערכת מצבים"
+        },
+        "body": {
+          "ru": "Basic, Enhanced, Focused и AI получили разные иконки. Выбранный режим выделяется, остальные визуально приглушены. Статус, Bluetooth, батарея, время и интенсивность остаются в знакомых местах.",
+          "en": "Basic, Enhanced, Focused and AI have distinct icons. The selected mode is emphasized while the other modes are muted. Status, Bluetooth, battery, time and intensity remain in consistent locations.",
+          "he": "ל-Basic, Enhanced, Focused ו-AI אייקונים מובחנים. המצב הנבחר מודגש והאחרים מוחלשים. מצב המכשיר, Bluetooth, סוללה, זמן ועוצמה נשארים במיקומים עקביים."
+        }
+      },
+      {
+        "title": {
+          "ru": "Телефон и планшет",
+          "en": "Phone and tablet",
+          "he": "טלפון וטאבלט"
+        },
+        "body": {
+          "ru": "Скриншоты симуляторов сентября 2024 показывают Active на iPhone и Standby на iPad. Оба используют одну визуальную систему; композиция адаптирована под размер экрана.",
+          "en": "September 2024 simulator captures show Active on iPhone and Standby on iPad. Both share the same visual system, with the layout adapted for screen size.",
+          "he": "צילומי סימולטור מספטמבר 2024 מציגים Active ב-iPhone ו-Standby ב-iPad. שניהם משתמשים באותה שפה חזותית, בפריסה מותאמת לגודל המסך."
+        }
+      }
+    ],
+    "figures": [
+      {
+        "src": "/projects/cycleaseai-modes-original.webp",
+        "width": 2120,
+        "height": 1000,
+        "caption": {
+          "ru": "Оригинальные макеты четырёх режимов: Basic, Enhanced, Focused и AI. Значения иллюстративны.",
+          "en": "Original design exports: Basic, Enhanced, Focused and AI modes. Displayed values are illustrative.",
+          "he": "ייצואי עיצוב מקוריים: Basic, Enhanced, Focused ו-AI. הערכים להמחשה בלבד."
+        }
+      },
+      {
+        "src": "/projects/cycleaseai-device-simulators.webp",
+        "width": 1600,
+        "height": 1040,
+        "caption": {
+          "ru": "Снимки симуляторов 30 сентября 2024: iPhone Active и iPad Standby.",
+          "en": "Simulator captures on 30 September 2024: iPhone Active and iPad Standby.",
+          "he": "צילומי סימולטור ב-30 בספטמבר 2024: iPhone Active ו-iPad Standby."
+        }
+      }
+    ],
+    "evidenceNote": {
+      "ru": "Макеты и скриншоты симуляторов подтверждают интерфейсные решения, но не релиз или измеренные результаты. Значения на экранах не являются рекомендациями по использованию устройства.",
+      "en": "Design exports and simulator captures demonstrate interface decisions, not release or measured outcomes. Displayed values are not device usage recommendations.",
+      "he": "ייצואי עיצוב וצילומי סימולטור מדגימים החלטות ממשק, לא השקה או תוצאות מדידות. הערכים אינם המלצות שימוש במכשיר."
+    }
+  },
   "uxi-course": {
     intro:L("От разрозненных тем UX/UI к последовательному пути обучения и итоговому проекту.", "From individual UX/UI topics to a structured learning path and a final project.", "מנושאי UX/UI נפרדים למסלול לימוד מובנה ולפרויקט גמר."),
     role:L("Платформа, содержание и преподавание", "Platform, content & teaching", "פלטפורמה, תוכן והוראה"),
